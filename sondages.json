@@ -1,0 +1,37 @@
+{
+ "du": "2026-11-24",
+ "au": "2026-12-17",
+ "instituts": [
+  "Cluster17",
+  "Elabe",
+  "Harris",
+  "Ifop",
+  "Ipsos",
+  "Odoxa",
+  "OpinionWay",
+  "YouGov"
+ ],
+ "candidats": [
+  [
+   "Marine Le Pen",
+   31
+  ],
+  [
+   "Jean-Luc Mélenchon",
+   18
+  ],
+  [
+   "David Lisnard",
+   15
+  ],
+  [
+   "Raphaël Glucksmann",
+   11
+  ],
+  [
+   "Édouard Philippe",
+   7
+  ]
+ ],
+ "sans_profil": []
+}
