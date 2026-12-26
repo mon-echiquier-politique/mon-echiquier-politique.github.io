@@ -1,6 +1,6 @@
 # Mon échiquier politique
 
-Test politique en 12 questions : position gauche-droite, 3 idéologies et 3 candidats à la présidentielle 2027 les plus proches.
+Test politique en 17 questions : position gauche-droite, 3 idéologies et 3 candidats à la présidentielle 2027 les plus proches.
 
 Site : https://mon-echiquier-politique.github.io/
 
