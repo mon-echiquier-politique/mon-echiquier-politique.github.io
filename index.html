@@ -111,7 +111,7 @@ footer p{color:var(--soft);margin-top:12px}
 <h2>Ton top des têtes des sondages</h2>
 <p style="margin-top:10px" id="tintro"></p>
 <ol id="tete" style="max-width:760px"></ol>
-<p class="s" style="margin-top:20px">Le grand pourcentage mesure ta proximité, pas les chances de gagner. Intentions de vote au premier tour : moyenne arrondie du dernier sondage de 7 instituts (Elabe, Harris, Ifop, Ipsos, Odoxa, OpinionWay, YouGov), réalisés du 26 novembre au 17 décembre 2026. Un sondage n'est pas une prévision.</p>
+<p class="s" style="margin-top:20px" id="tnote"></p>
 </div></section>
 
 <footer class="band"><div class="in">
@@ -176,8 +176,8 @@ const C=[
 ["Dominique de Villepin",[-0.8,0,0.3,-1,0.2,-0.4],"La France humaniste"],
 ["Éric Zemmour",[1.6,1.7,2,1.5,1.9,1.3],"Reconquête"]
 ];
-// Les 5 premiers des sondages : moyenne d'intentions de vote (%), au 26 décembre 2026
-const T=[["Marine Le Pen",31],["Jean-Luc Mélenchon",18],["David Lisnard",16],["Raphaël Glucksmann",11],["Édouard Philippe",7]];
+// Derniers sondages connus ; le site public les remplace par sondages.json, actualisé chaque jour
+let S={"du": "2026-11-24", "au": "2026-12-17", "instituts": ["Cluster17", "Elabe", "Harris", "Ifop", "Ipsos", "Odoxa", "OpinionWay", "YouGov"], "candidats": [["Marine Le Pen", 31], ["Jean-Luc Mélenchon", 18], ["David Lisnard", 15], ["Raphaël Glucksmann", 11], ["Édouard Philippe", 7]], "sans_profil": []};
 const D={X:["Gauche-droite","Gauche","Droite"],E:["Économie","État","Marché"],S:["Société","Progressiste","Traditionnel"],I:["Immigration","Ouverture","Restriction"],U:["Europe","Intégration","Souveraineté"],A:["Sécurité et libertés","Libertés","Ordre"],G:["Écologie","Écologie","Croissance"]};
 const $=x=>document.getElementById(x);
 let i=0,ans=Q.map(()=>null),theme="X";
@@ -243,11 +243,13 @@ function compare(){
   $("cmp").innerHTML=(me===null?"":`<div class="c me"><span>Toi</span>${axis(me)}</div>`)+C.map(c=>`<div class="c"><span>${c[0]}<small>${c[2]}</small></span>${axis(val(prof(c[1])))}</div>`).join("");
   $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{theme=b.dataset.k;compare();$("chips").querySelector("[aria-pressed=true]").focus()});
 }
-function heads(){return T.map(t=>C.find(c=>c[0]===t[0]))}
+function heads(){return S.candidats.map(t=>C.find(c=>c[0]===t[0]))}
 function leaders(){
   const m=means(),done=i>=Q.length&&enough(m),l=done?rank(heads(),m):heads().map(c=>({n:c[0],t:c[2]}));
-  $("tintro").textContent=done?"Les 5 premiers des sondages, classés du plus proche au plus éloigné de tes réponses.":"Les 5 premiers des sondages, dans l'ordre des intentions de vote. Termine le test pour les classer selon tes réponses.";
-  $("tete").innerHTML=l.map((x,j)=>`<li><div class="top"><h3>${j+1}. ${x.n}</h3>${done?`<span class="pc">${x.p} %<span class="sr"> de proximité</span></span>`:""}</div><p class="s">${x.t}. Environ ${T.find(t=>t[0]===x.n)[1]} % d'intentions de vote.</p></li>`).join("");
+  $("tintro").textContent=done?"Les premiers des sondages, classés du plus proche au plus éloigné de tes réponses.":"Les premiers des sondages, dans l'ordre des intentions de vote. Termine le test pour les classer selon tes réponses.";
+  $("tete").innerHTML=l.map((x,j)=>`<li><div class="top"><h3>${j+1}. ${x.n}</h3>${done?`<span class="pc">${x.p} %<span class="sr"> de proximité</span></span>`:""}</div><p class="s">${x.t}. Environ ${S.candidats.find(t=>t[0]===x.n)[1]} % d'intentions de vote.</p></li>`).join("");
+  const jour=s=>new Date(s+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}).replace(/^1 /,"1er ");
+  $("tnote").textContent=`Le grand pourcentage mesure ta proximité, pas les chances de gagner. Intentions de vote au premier tour : moyenne arrondie du dernier sondage de ${S.instituts.length} instituts (${S.instituts.join(", ")}), réalisés du ${jour(S.du)} au ${jour(S.au)}.${S.sans_profil.length?` Aussi parmi les 5 premiers, mais sans profil sur ce site : ${S.sans_profil.join(", ")}.`:""} Un sondage n'est pas une prévision.`;
 }
 function draw(){i<Q.length?ask():result();compare();leaders()}
 function go(n){i=n;draw();$("q").focus({preventScroll:true});if($("panel").getBoundingClientRect().top<0)$("panel").scrollIntoView()}
@@ -255,6 +257,7 @@ function start(d){if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans
 const h=window.claude?.hot;
 h?.snapshot?.(()=>({i,ans,theme}));
 h?.ready?h.ready(start):start(h?.data);
+if(location.hostname==="mon-echiquier-politique.github.io")fetch("sondages.json",{cache:"no-cache"}).then(x=>x.ok?x.json():null).then(d=>{if(d&&d.candidats.length&&d.candidats.every(t=>C.some(c=>c[0]===t[0]))){S=d;leaders()}}).catch(()=>{});
 }
 </script>
 <script>/* compteur de visites, seulement sur le site public */
