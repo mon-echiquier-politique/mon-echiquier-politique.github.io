@@ -110,6 +110,7 @@ footer p{color:var(--soft);margin-top:12px}
 <footer class="band"><div class="in">
 <h3>Tes réponses restent dans cette page</h3>
 <p>Le site ne les enregistre pas et ne les envoie à personne. Elles disparaissent quand tu fermes la page.</p>
+<p>Seul le nombre de visites est compté, avec GoatCounter, sans cookie. Tes réponses et ton résultat n'en font pas partie.</p>
 <p>Sources sur les candidatures : <a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/">Toute l'Europe</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>, <a href="https://www.candidator.fr/presidentielle2027/candidats.html">Candidator</a>. Sources sur les positions : <a href="https://www.comprendrelapolitique.fr/programme-2027.html">Comprendre la politique</a>, <a href="https://swipeyourpresident.com/programmes">Swipe Your President</a>, <a href="https://www.le-rempart.org/presidentielle-2027">Le Rempart</a>, <a href="https://voteren2027.fr/">Voter en 2027</a>. Comparaison du barème : <a href="https://www.chesdata.eu/ches-europe">Chapel Hill Expert Survey 2024</a>.</p>
 </div></footer>
 
@@ -236,5 +237,7 @@ h?.snapshot?.(()=>({i,ans,theme}));
 h?.ready?h.ready(start):start(h?.data);
 }
 </script>
+<script>/* compteur de visites, seulement sur le site public */
+if(location.hostname==='mon-echiquier-politique.github.io'){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://mon-echiquier-politique.goatcounter.com/count';document.head.appendChild(g)}</script>
 </body>
 </html>
