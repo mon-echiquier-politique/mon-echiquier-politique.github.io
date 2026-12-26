@@ -101,16 +101,16 @@ footer p{color:var(--soft);margin-top:12px}
 <section class="band" id="methode"><div class="in">
 <h2>Comment le résultat est calculé</h2>
 <div class="meth">
-<div><h3>La position gauche-droite</h3><p>L'économie compte pour 45 %, la société pour 25 %, l'immigration et l'Europe pour 20 %, l'écologie pour 10 %. La sécurité et les libertés n'y entrent pas, car elles divisent la gauche autant que la droite.</p></div>
-<div><h3>Les deux top 3</h3><p>Tes réponses sur les cinq thèmes sont comparées à 12 idéologies et à 13 candidats. Plus l'écart moyen est faible, plus la proximité est élevée. Quelques points d'écart ne veulent pas dire grand-chose.</p></div>
-<div><h3>Les limites</h3><p>Les pondérations et les profils sont des choix discutables, faits par une IA. Plusieurs programmes ne sont pas terminés. Les questions de société sont peu documentées pour Attal, Le Pen, Lisnard et Philippe. Des réponses modérées ou contradictoires mènent souvent à Villepin, le profil le plus central.</p></div>
+<div><h3>La position gauche-droite</h3><p>L'économie et l'immigration comptent pour 30 % chacune, la société et la sécurité pour 20 % chacune. L'Europe et l'écologie n'y entrent pas : l'Europe divise la gauche autant que la droite. Ces poids ont été comparés à une enquête universitaire de 2024 sur les partis français : l'écart moyen est d'environ 12 points sur 200.</p></div>
+<div><h3>Les deux top 3</h3><p>Tes réponses sur les six thèmes sont comparées à 12 idéologies et à 13 candidats. L'immigration et l'Europe comptent chacune pour un demi-thème. Plus l'écart moyen est faible, plus la proximité est élevée. Quelques points d'écart ne veulent pas dire grand-chose.</p></div>
+<div><h3>Les limites</h3><p>Les pondérations et les profils sont des choix discutables, faits par une IA. Plusieurs programmes ne sont pas terminés. Les questions de société sont peu documentées pour Attal, Le Pen, Lisnard et Philippe. Le Pen apparaît un peu moins à droite que Retailleau et Lisnard, car son programme économique est moins libéral. Des réponses modérées ou contradictoires mènent souvent à Villepin, le profil le plus central.</p></div>
 <div><h3>La liste des candidats</h3><p>Elle n'est pas officielle et peut changer. La candidature de Marine Le Pen dépend d'une décision de la Cour de cassation. Xavier Bertrand n'est pas officiellement candidat. Asselineau, Philippot et d'autres sont absents, faute de positions assez documentées dans les sources lues.</p></div>
 </div></div></section>
 
 <footer class="band"><div class="in">
 <h3>Tes réponses restent dans cette page</h3>
 <p>Le site ne les enregistre pas et ne les envoie à personne. Elles disparaissent quand tu fermes la page.</p>
-<p>Sources sur les candidatures : <a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/">Toute l'Europe</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>, <a href="https://www.candidator.fr/presidentielle2027/candidats.html">Candidator</a>. Sources sur les positions : <a href="https://www.comprendrelapolitique.fr/programme-2027.html">Comprendre la politique</a>, <a href="https://swipeyourpresident.com/programmes">Swipe Your President</a>, <a href="https://www.le-rempart.org/presidentielle-2027">Le Rempart</a>, <a href="https://voteren2027.fr/">Voter en 2027</a>.</p>
+<p>Sources sur les candidatures : <a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/">Toute l'Europe</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>, <a href="https://www.candidator.fr/presidentielle2027/candidats.html">Candidator</a>. Sources sur les positions : <a href="https://www.comprendrelapolitique.fr/programme-2027.html">Comprendre la politique</a>, <a href="https://swipeyourpresident.com/programmes">Swipe Your President</a>, <a href="https://www.le-rempart.org/presidentielle-2027">Le Rempart</a>, <a href="https://voteren2027.fr/">Voter en 2027</a>. Comparaison du barème : <a href="https://www.chesdata.eu/ches-europe">Chapel Hill Expert Survey 2024</a>.</p>
 </div></footer>
 
 <script>
@@ -118,50 +118,52 @@ footer p{color:var(--soft);margin-top:12px}
 // Thème, question, réponses (de -2 à +2)
 const Q=[
 ["E","Quel rôle l'État doit-il jouer dans l'économie ?",["Contrôler les secteurs clés (énergie, transports, banques)","Réguler fortement et redistribuer","Fixer des règles et laisser jouer la concurrence","Intervenir le moins possible"]],
-["N","Quelle politique d'immigration préfères-tu ?",["Un accueil large, avec des régularisations facilitées","Un accueil encadré, avec un effort sur l'intégration","Une immigration réduite et choisie","Une immigration réduite au strict minimum"]],
+["I","Quelle politique d'immigration préfères-tu ?",["Un accueil large, avec des régularisations facilitées","Un accueil encadré, avec un effort sur l'intégration","Une immigration réduite et choisie","Une immigration réduite au strict minimum"]],
 ["S","Sur les questions de société (famille, genre, fin de vie), que souhaites-tu ?",["Ouvrir rapidement de nouveaux droits","Avancer progressivement","Garder l'équilibre actuel, avec prudence","Mieux protéger les valeurs traditionnelles"]],
 ["E","Que faire des impôts sur les plus hauts revenus et patrimoines ?",["Les augmenter fortement","Les augmenter un peu","Les baisser un peu","Les baisser nettement, comme les autres impôts"]],
 ["A","Comment lutter contre la délinquance ?",["Surtout par la prévention et des alternatives à la prison","Par la prévention d'abord, puis la sanction","Par des sanctions plus rapides et plus de police","Par des peines nettement plus lourdes et des pouvoirs de police élargis"]],
 ["G","Entre écologie et croissance, quelle est la priorité ?",["L'écologie, même si l'on doit produire et consommer moins","L'écologie, avec une croissance adaptée","La croissance, avec des efforts écologiques raisonnables","La croissance, sans contraintes écologiques supplémentaires"]],
 ["E","Comment financer les retraites et la santé ?",["Par un système entièrement public et plus généreux","Par un système public, complété à la marge","Par un mélange de public et d'assurances privées","Surtout par l'épargne et l'assurance de chacun"]],
-["N","Quel avenir pour l'Union européenne ?",["Une Europe fédérale","Une coopération renforcée","Moins de compétences, plus de pouvoir aux États","Une sortie, ou une simple coopération entre nations"]],
+["U","Quel avenir pour l'Union européenne ?",["Une Europe fédérale","Une coopération renforcée","Moins de compétences, plus de pouvoir aux États","Une sortie, ou une simple coopération entre nations"]],
 ["S","Quelle place pour les traditions et l'héritage culturel ?",["Il faut les remettre en question quand ils freinent l'égalité","Ils comptent, mais doivent évoluer","Ils sont un repère important à préserver","Ils doivent être au cœur de la vie du pays"]],
 ["A","Jusqu'où surveiller pour garantir la sécurité ?",["La vie privée doit passer avant tout","Une surveillance limitée, sous contrôle d'un juge","Une surveillance plus large si elle est efficace","La sécurité doit passer avant tout"]],
-["E","Que faire du droit du travail ?",["Renforcer nettement la protection des salariés","La renforcer un peu","Donner un peu plus de souplesse aux entreprises","Laisser employeurs et salariés négocier librement"]],
+["I","Quels droits pour les étrangers en situation régulière ?",["Les mêmes aides que les Français, et le droit de vote local","Les mêmes aides que les Français","Certaines aides seulement après plusieurs années de résidence","Des aides réservées en priorité aux Français"]],
 ["G","Comment réduire la pollution ?",["Par des interdictions et des règles strictes","Par des règles et des aides publiques","Surtout par l'innovation et les incitations","En laissant faire le marché et les choix individuels"]]
 ];
-const V=[-2,-1,1,2],K=["E","S","N","A","G"],W={E:.45,S:.25,N:.2,G:.1};
-// Profils dans l'ordre E, S, N, A, G
+const V=[-2,-1,1,2],K=["E","S","I","U","A","G"];
+// Poids dans la position gauche-droite, puis dans la proximité
+const W={E:.3,S:.2,I:.3,A:.2},P={E:1,S:1,I:.5,U:.5,A:1,G:1};
+// Profils dans l'ordre E (économie), S (société), I (immigration), U (Europe), A (sécurité), G (écologie)
 const I=[
-["Communisme",[-2,-.8,.3,.5,-.2],"Propriété collective des grands moyens de production et égalité économique."],
-["Socialisme libertaire",[-1.8,-1.8,-1.5,-2,-1],"Égalité économique, autogestion et méfiance envers l'autorité de l'État."],
-["Socialisme démocratique",[-1.5,-1.3,-.7,-.6,-.9],"Transformation de l'économie par la voie démocratique et services publics étendus."],
-["Social-démocratie",[-.8,-1,-1,-.1,-.7],"Économie de marché, corrigée par la redistribution et la protection sociale."],
-["Écologie politique",[-1,-1.5,-1.3,-.8,-2],"Organisation de la société et de l'économie autour des limites écologiques."],
-["Social-libéralisme",[.3,-.8,-1,.2,0],"Marché ouvert, libertés individuelles et État qui favorise l'égalité des chances."],
-["Libéralisme classique",[1.3,-.5,-.7,-.6,.7],"Libertés individuelles, libre concurrence et État limité."],
-["Libertarianisme",[2,-1.2,-.2,-2,1.5],"Liberté individuelle maximale et État réduit au minimum."],
-["Démocratie chrétienne",[0,.8,-.7,.4,-.2],"Économie sociale de marché, famille, solidarité et attachement à l'Europe."],
-["Conservatisme libéral",[1.2,1.1,.6,1,.8],"Économie de marché, ordre et préservation des institutions et traditions."],
-["Souverainisme social",[-.6,.8,1.8,1.2,.6],"Priorité à la souveraineté nationale et à un État protecteur."],
-["Nationalisme conservateur",[.7,1.7,2,1.7,1.2],"Priorité à l'identité nationale, aux traditions et à l'autorité."]
+["Communisme",[-2,-0.8,-1,0.8,-0.3,-0.2],"Propriété collective des grands moyens de production et égalité économique."],
+["Socialisme libertaire",[-1.8,-1.8,-1.8,0.2,-2,-1],"Égalité économique, autogestion et méfiance envers l'autorité de l'État."],
+["Socialisme démocratique",[-1.5,-1.3,-1.2,-0.3,-1,-1],"Transformation de l'économie par la voie démocratique et services publics étendus."],
+["Social-démocratie",[-0.8,-1,-0.7,-1.4,-0.4,-0.7],"Économie de marché, corrigée par la redistribution et la protection sociale."],
+["Écologie politique",[-1,-1.5,-1.4,-1.4,-1.2,-2],"Organisation de la société et de l'économie autour des limites écologiques."],
+["Social-libéralisme",[0.4,-0.8,-0.3,-1.6,0.2,0],"Marché ouvert, libertés individuelles et État qui favorise l'égalité des chances."],
+["Libéralisme classique",[1.3,-0.4,-0.2,-0.8,-0.5,0.7],"Libertés individuelles, libre concurrence et État limité."],
+["Libertarianisme",[2,-1.2,-0.5,0.8,-2,1.5],"Liberté individuelle maximale et État réduit au minimum."],
+["Démocratie chrétienne",[0.1,0.8,0,-1.4,0.4,-0.1],"Économie sociale de marché, famille, solidarité et attachement à l'Europe."],
+["Conservatisme libéral",[1.2,1.1,1.2,0,1.1,0.8],"Économie de marché, ordre et préservation des institutions et traditions."],
+["Souverainisme social",[-0.6,0.8,1.5,1.8,1.2,0.6],"Priorité à la souveraineté nationale et à un État protecteur."],
+["Nationalisme conservateur",[0.7,1.7,2,1.6,1.7,1.2],"Priorité à l'identité nationale, aux traditions et à l'autorité."]
 ];
 const C=[
-["Nathalie Arthaud",[-2,-1,-1.7,-1.5,-.8],"Lutte ouvrière"],
-["Gabriel Attal",[.9,-.3,-.3,1.3,.1],"Renaissance"],
-["Delphine Batho",[-1,-1.2,-1.2,-1.2,-2],"Génération écologie"],
-["Nicolas Dupont-Aignan",[0,1.2,1.9,1.3,.9],"Debout la France"],
-["Raphaël Glucksmann",[-1,-1.2,-1.4,-1.1,-1.2],"Place publique"],
-["Marine Le Pen",[0,.9,1.7,1.3,1.1],"Rassemblement national"],
-["David Lisnard",[1.9,.7,1.2,1,1.4],"Nouvelle Énergie"],
-["Jean-Luc Mélenchon",[-1.7,-1.2,-.7,-1.6,-1.7],"La France insoumise"],
-["Édouard Philippe",[1.2,.1,.3,1.4,.3],"Horizons"],
-["Bruno Retailleau",[1.4,1.5,1.4,1.5,.9],"Les Républicains"],
-["Fabien Roussel",[-1.6,-.5,-.4,-.6,-.4],"Parti communiste français"],
-["Dominique de Villepin",[-.7,0,0,.3,-.3],"La France humaniste"],
-["Éric Zemmour",[1.3,1.9,2,1.9,1.4],"Reconquête"]
+["Nathalie Arthaud",[-2,-1.2,-1.8,0.3,-1.5,-0.6],"Lutte ouvrière"],
+["Gabriel Attal",[0.9,-0.4,0.7,-1.8,1.3,0.1],"Renaissance"],
+["Delphine Batho",[-1.2,-1.2,-1.2,-1.3,-0.8,-1.9],"Génération écologie"],
+["Nicolas Dupont-Aignan",[0,1.4,1.8,1.8,1.2,1.1],"Debout la France"],
+["Raphaël Glucksmann",[-0.9,-1,-1,-1.9,-1,-1.1],"Place publique"],
+["Marine Le Pen",[0.3,1.2,1.9,1.4,1.6,1.5],"Rassemblement national"],
+["David Lisnard",[1.9,0.8,1.7,0.8,1.2,1.4],"Nouvelle Énergie"],
+["Jean-Luc Mélenchon",[-1.8,-1.3,-1.7,0.5,-1.8,-1.7],"La France insoumise"],
+["Édouard Philippe",[1.3,0.1,1.3,-0.9,1.4,0.3],"Horizons"],
+["Bruno Retailleau",[1.4,1.4,1.6,0.5,1.4,1.2],"Les Républicains"],
+["Fabien Roussel",[-1.7,-0.6,-0.9,0.7,-1,-0.2],"Parti communiste français"],
+["Dominique de Villepin",[-0.8,0,0.3,-1,0.2,-0.4],"La France humaniste"],
+["Éric Zemmour",[1.6,1.7,2,1.5,1.9,1.3],"Reconquête"]
 ];
-const D={X:["Gauche-droite","Gauche","Droite"],E:["Économie","État","Marché"],S:["Société","Progressiste","Traditionnel"],N:["Immigration et Europe","Ouverture","Souveraineté"],A:["Sécurité et libertés","Libertés","Ordre"],G:["Écologie","Écologie","Croissance"]};
+const D={X:["Gauche-droite","Gauche","Droite"],E:["Économie","État","Marché"],S:["Société","Progressiste","Traditionnel"],I:["Immigration","Ouverture","Restriction"],U:["Europe","Intégration","Souveraineté"],A:["Sécurité et libertés","Libertés","Ordre"],G:["Écologie","Écologie","Croissance"]};
 const $=x=>document.getElementById(x);
 let i=0,ans=Q.map(()=>null),theme="X";
 
@@ -175,7 +177,7 @@ const signed=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
 function rank(list,m){
   return list.map(([n,v,t])=>{
     const g=K.map((k,j)=>[k,m[k]===null?null:Math.abs(m[k]-v[j])]).filter(y=>y[1]!==null).sort((a,b)=>a[1]-b[1]);
-    const r=g.reduce((s,y)=>s+y[1]*y[1],0)/g.length;
+    const r=g.reduce((s,y)=>s+P[y[0]]*y[1]*y[1],0)/g.reduce((s,y)=>s+P[y[0]],0);
     return{n,t,r,p:Math.round(100*(1-Math.sqrt(r)/4)),g};
   }).sort((a,b)=>a.r-b.r).slice(0,3);
 }
@@ -228,7 +230,7 @@ function compare(){
 }
 function draw(){i<Q.length?ask():result();compare()}
 function go(n){i=n;draw();$("q").focus({preventScroll:true});if($("panel").getBoundingClientRect().top<0)$("panel").scrollIntoView()}
-function start(d){if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i;theme=d.theme||"X"}draw()}
+function start(d){if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i;theme=D[d.theme]?d.theme:"X"}draw()}
 const h=window.claude?.hot;
 h?.snapshot?.(()=>({i,ans,theme}));
 h?.ready?h.ready(start):start(h?.data);
