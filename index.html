@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test politique 2027 : où te situes-tu ? | Mon échiquier politique</title>
+<meta name="description" content="Test politique gratuit en 12 questions : ta position de gauche à droite, tes 3 idéologies et tes 3 candidats à la présidentielle 2027 les plus proches.">
+<link rel="canonical" href="https://mon-echiquier-politique.github.io/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Mon échiquier politique">
+<meta property="og:title" content="Test politique 2027 : où te situes-tu ?">
+<meta property="og:description" content="Test politique gratuit en 12 questions : ta position de gauche à droite, tes 3 idéologies et tes 3 candidats à la présidentielle 2027 les plus proches.">
+<meta property="og:url" content="https://mon-echiquier-politique.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mon échiquier politique", "url": "https://mon-echiquier-politique.github.io/", "description": "Test politique gratuit en 12 questions : ta position de gauche à droite, tes 3 idéologies et tes 3 candidats à la présidentielle 2027 les plus proches.", "inLanguage": "fr", "applicationCategory": "EducationalApplication", "operatingSystem": "Tout navigateur", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#0c2a2e;--soft:#4b6568;--line:#b4cfcf;--mark:#0b6b72;--deep:#0b4a50}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.band+.band,#resultat,#resultat+.band,footer{border-top:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;margin-bottom:clamp(20px,3vw,40px)}
+nav b{font:700 19px "Familjen Grotesk",system-ui,sans-serif}nav div{display:flex;gap:20px}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero p{color:var(--soft);margin-top:14px}
+#hemi{display:block;width:100%;margin-top:28px}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px)}
+.panel p{color:var(--soft);margin:0}
+button{font:500 16px/1.4 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--mark)}button:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.opt{display:block;width:100%;text-align:left;margin-top:10px;padding:13px 16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px}.start{justify-content:flex-start}
+#q{margin:6px 0 18px;outline:none}
+.axis{position:relative;height:8px;border-radius:4px;background:var(--line);margin:30px 12px 14px}
+.axis::before{content:"";position:absolute;left:50%;top:-7px;width:2px;height:22px;margin-left:-1px;background:var(--soft)}
+.axis i{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--mark);border:3px solid var(--bg);transform:translate(-50%,-50%)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.ends span{flex:1;text-align:center}.ends span:first-child{text-align:left}.ends span:last-child{text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+ol{list-style:none;margin:20px 0 0;padding:0}
+ol li{padding:16px 0;border-top:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.pc{font:700 26px "Familjen Grotesk",system-ui,sans-serif;white-space:nowrap}
+.s{color:var(--soft);font-size:15px}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.big li{border-top:4px solid var(--mark)}.big .pc{display:block;font-size:44px;line-height:1.1}
+.th{display:grid;grid-template-columns:1fr 1fr;padding:14px 0;border-top:1px solid var(--line)}
+.th b{grid-column:1/-1}.th .axis{grid-column:1/-1;margin:14px 10px 10px;height:5px}.th .axis i{width:18px;height:18px}.th span:last-child{text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.c{display:grid;grid-template-columns:220px minmax(0,1fr);gap:4px 24px;align-items:center;padding:9px 0}
+.c .axis{margin:8px 12px;height:4px}.c .axis::before{height:16px;top:-6px}.c .axis i{width:18px;height:18px}.c.me{font-weight:600}.c.me .axis i{background:var(--ink);border-radius:4px}
+.c small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.meth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin-top:28px}.meth p{margin-top:8px}
+footer p{color:var(--soft);margin-top:12px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:680px){.hero,.two,.big,.meth{grid-template-columns:minmax(0,1fr)}.hero .panel{grid-row:2}#hemi{max-width:240px;margin:16px auto 0}.c{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band" id="test"><div class="in">
+<nav aria-label="Navigation"><b>Mon échiquier politique</b><div><a href="#candidats">Candidats</a><a href="#methode">Méthode</a></div></nav>
+<div class="hero">
+<div><h1>Où te <span style="white-space:nowrap">situes-tu</span> en politique ?</h1>
+<p>Réponds à 12 questions pour voir ta position de gauche à droite, tes 3 idéologies et tes 3 candidats de 2027 les plus proches.</p>
+<svg id="hemi" viewBox="0 0 400 212" role="img" aria-label="Hémicycle qui s'allume au fil des réponses"></svg></div>
+<main class="panel" id="panel"></main>
+</div></div></header>
+<div class="sr" id="live" aria-live="polite" aria-atomic="true"></div>
+
+<div id="resultat" hidden>
+<section class="band"><div class="in two">
+<div><h2>Tes 3 idéologies</h2><ol id="ideo"></ol></div>
+<div><h2>Ton détail par thème</h2><div id="themes" style="margin-top:20px"></div></div>
+</div></section>
+<section class="band"><div class="in">
+<h2>Tes 3 candidats pour 2027</h2>
+<p class="s" style="margin-top:10px">Estimation parmi 13 candidats, au 25 décembre 2026. À lire comme une liste de programmes à consulter, pas comme une consigne de vote.</p>
+<ol class="big" id="cand"></ol>
+</div></section>
+</div>
+
+<section class="band" id="candidats"><div class="in">
+<h2>Comparer les 13 candidats</h2>
+<p class="s" style="margin-top:10px">Classement alphabétique. Les positions sont estimées à partir de résumés de programmes.</p>
+<div class="chips" id="chips" role="group" aria-label="Thème affiché"></div>
+<div class="c"><span></span><div class="ends"><span id="lo"></span><span id="hi"></span></div></div>
+<div id="cmp"></div>
+</div></section>
+
+<section class="band" id="methode"><div class="in">
+<h2>Comment le résultat est calculé</h2>
+<div class="meth">
+<div><h3>La position gauche-droite</h3><p>L'économie compte pour 45 %, la société pour 25 %, l'immigration et l'Europe pour 20 %, l'écologie pour 10 %. La sécurité et les libertés n'y entrent pas, car elles divisent la gauche autant que la droite.</p></div>
+<div><h3>Les deux top 3</h3><p>Tes réponses sur les cinq thèmes sont comparées à 12 idéologies et à 13 candidats. Plus l'écart moyen est faible, plus la proximité est élevée. Quelques points d'écart ne veulent pas dire grand-chose.</p></div>
+<div><h3>Les limites</h3><p>Les pondérations et les profils sont des choix discutables, faits par une IA. Plusieurs programmes ne sont pas terminés. Les questions de société sont peu documentées pour Attal, Le Pen, Lisnard et Philippe. Des réponses modérées ou contradictoires mènent souvent à Villepin, le profil le plus central.</p></div>
+<div><h3>La liste des candidats</h3><p>Elle n'est pas officielle et peut changer. La candidature de Marine Le Pen dépend d'une décision de la Cour de cassation. Xavier Bertrand n'est pas officiellement candidat. Asselineau, Philippot et d'autres sont absents, faute de positions assez documentées dans les sources lues.</p></div>
+</div></div></section>
+
+<footer class="band"><div class="in">
+<h3>Tes réponses restent dans cette page</h3>
+<p>Le site ne les enregistre pas et ne les envoie à personne. Elles disparaissent quand tu fermes la page.</p>
+<p>Sources sur les candidatures : <a href="https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/">Toute l'Europe</a>, <a href="https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-declares-et-potentiels-444932">LCP</a>, <a href="https://www.candidator.fr/presidentielle2027/candidats.html">Candidator</a>. Sources sur les positions : <a href="https://www.comprendrelapolitique.fr/programme-2027.html">Comprendre la politique</a>, <a href="https://swipeyourpresident.com/programmes">Swipe Your President</a>, <a href="https://www.le-rempart.org/presidentielle-2027">Le Rempart</a>, <a href="https://voteren2027.fr/">Voter en 2027</a>.</p>
+</div></footer>
+
+<script>
+{
+// Thème, question, réponses (de -2 à +2)
+const Q=[
+["E","Quel rôle l'État doit-il jouer dans l'économie ?",["Contrôler les secteurs clés (énergie, transports, banques)","Réguler fortement et redistribuer","Fixer des règles et laisser jouer la concurrence","Intervenir le moins possible"]],
+["N","Quelle politique d'immigration préfères-tu ?",["Un accueil large, avec des régularisations facilitées","Un accueil encadré, avec un effort sur l'intégration","Une immigration réduite et choisie","Une immigration réduite au strict minimum"]],
+["S","Sur les questions de société (famille, genre, fin de vie), que souhaites-tu ?",["Ouvrir rapidement de nouveaux droits","Avancer progressivement","Garder l'équilibre actuel, avec prudence","Mieux protéger les valeurs traditionnelles"]],
+["E","Que faire des impôts sur les plus hauts revenus et patrimoines ?",["Les augmenter fortement","Les augmenter un peu","Les baisser un peu","Les baisser nettement, comme les autres impôts"]],
+["A","Comment lutter contre la délinquance ?",["Surtout par la prévention et des alternatives à la prison","Par la prévention d'abord, puis la sanction","Par des sanctions plus rapides et plus de police","Par des peines nettement plus lourdes et des pouvoirs de police élargis"]],
+["G","Entre écologie et croissance, quelle est la priorité ?",["L'écologie, même si l'on doit produire et consommer moins","L'écologie, avec une croissance adaptée","La croissance, avec des efforts écologiques raisonnables","La croissance, sans contraintes écologiques supplémentaires"]],
+["E","Comment financer les retraites et la santé ?",["Par un système entièrement public et plus généreux","Par un système public, complété à la marge","Par un mélange de public et d'assurances privées","Surtout par l'épargne et l'assurance de chacun"]],
+["N","Quel avenir pour l'Union européenne ?",["Une Europe fédérale","Une coopération renforcée","Moins de compétences, plus de pouvoir aux États","Une sortie, ou une simple coopération entre nations"]],
+["S","Quelle place pour les traditions et l'héritage culturel ?",["Il faut les remettre en question quand ils freinent l'égalité","Ils comptent, mais doivent évoluer","Ils sont un repère important à préserver","Ils doivent être au cœur de la vie du pays"]],
+["A","Jusqu'où surveiller pour garantir la sécurité ?",["La vie privée doit passer avant tout","Une surveillance limitée, sous contrôle d'un juge","Une surveillance plus large si elle est efficace","La sécurité doit passer avant tout"]],
+["E","Que faire du droit du travail ?",["Renforcer nettement la protection des salariés","La renforcer un peu","Donner un peu plus de souplesse aux entreprises","Laisser employeurs et salariés négocier librement"]],
+["G","Comment réduire la pollution ?",["Par des interdictions et des règles strictes","Par des règles et des aides publiques","Surtout par l'innovation et les incitations","En laissant faire le marché et les choix individuels"]]
+];
+const V=[-2,-1,1,2],K=["E","S","N","A","G"],W={E:.45,S:.25,N:.2,G:.1};
+// Profils dans l'ordre E, S, N, A, G
+const I=[
+["Communisme",[-2,-.8,.3,.5,-.2],"Propriété collective des grands moyens de production et égalité économique."],
+["Socialisme libertaire",[-1.8,-1.8,-1.5,-2,-1],"Égalité économique, autogestion et méfiance envers l'autorité de l'État."],
+["Socialisme démocratique",[-1.5,-1.3,-.7,-.6,-.9],"Transformation de l'économie par la voie démocratique et services publics étendus."],
+["Social-démocratie",[-.8,-1,-1,-.1,-.7],"Économie de marché, corrigée par la redistribution et la protection sociale."],
+["Écologie politique",[-1,-1.5,-1.3,-.8,-2],"Organisation de la société et de l'économie autour des limites écologiques."],
+["Social-libéralisme",[.3,-.8,-1,.2,0],"Marché ouvert, libertés individuelles et État qui favorise l'égalité des chances."],
+["Libéralisme classique",[1.3,-.5,-.7,-.6,.7],"Libertés individuelles, libre concurrence et État limité."],
+["Libertarianisme",[2,-1.2,-.2,-2,1.5],"Liberté individuelle maximale et État réduit au minimum."],
+["Démocratie chrétienne",[0,.8,-.7,.4,-.2],"Économie sociale de marché, famille, solidarité et attachement à l'Europe."],
+["Conservatisme libéral",[1.2,1.1,.6,1,.8],"Économie de marché, ordre et préservation des institutions et traditions."],
+["Souverainisme social",[-.6,.8,1.8,1.2,.6],"Priorité à la souveraineté nationale et à un État protecteur."],
+["Nationalisme conservateur",[.7,1.7,2,1.7,1.2],"Priorité à l'identité nationale, aux traditions et à l'autorité."]
+];
+const C=[
+["Nathalie Arthaud",[-2,-1,-1.7,-1.5,-.8],"Lutte ouvrière"],
+["Gabriel Attal",[.9,-.3,-.3,1.3,.1],"Renaissance"],
+["Delphine Batho",[-1,-1.2,-1.2,-1.2,-2],"Génération écologie"],
+["Nicolas Dupont-Aignan",[0,1.2,1.9,1.3,.9],"Debout la France"],
+["Raphaël Glucksmann",[-1,-1.2,-1.4,-1.1,-1.2],"Place publique"],
+["Marine Le Pen",[0,.9,1.7,1.3,1.1],"Rassemblement national"],
+["David Lisnard",[1.9,.7,1.2,1,1.4],"Nouvelle Énergie"],
+["Jean-Luc Mélenchon",[-1.7,-1.2,-.7,-1.6,-1.7],"La France insoumise"],
+["Édouard Philippe",[1.2,.1,.3,1.4,.3],"Horizons"],
+["Bruno Retailleau",[1.4,1.5,1.4,1.5,.9],"Les Républicains"],
+["Fabien Roussel",[-1.6,-.5,-.4,-.6,-.4],"Parti communiste français"],
+["Dominique de Villepin",[-.7,0,0,.3,-.3],"La France humaniste"],
+["Éric Zemmour",[1.3,1.9,2,1.9,1.4],"Reconquête"]
+];
+const D={X:["Gauche-droite","Gauche","Droite"],E:["Économie","État","Marché"],S:["Société","Progressiste","Traditionnel"],N:["Immigration et Europe","Ouverture","Souveraineté"],A:["Sécurité et libertés","Libertés","Ordre"],G:["Écologie","Écologie","Croissance"]};
+const $=x=>document.getElementById(x);
+let i=0,ans=Q.map(()=>null),theme="X";
+
+const means=()=>Object.fromEntries(K.map(k=>{const a=ans.filter((v,n)=>Q[n][0]===k&&v!==null);return[k,a.length?a.reduce((x,y)=>x+y,0)/a.length:null]}));
+const enough=m=>ans.filter(v=>v!==null).length>=6&&m.E!==null;
+const lr=m=>{let s=0,w=0;for(const k in W)if(m[k]!==null){s+=W[k]*m[k];w+=W[k]}return s/w};
+const prof=v=>Object.fromEntries(K.map((k,j)=>[k,v[j]]));
+const label=s=>s<-65?"Gauche radicale":s<-25?"Gauche":s<-8?"Centre gauche":s<=8?"Centre":s<=25?"Centre droit":s<=65?"Droite":"Droite radicale";
+const axis=v=>`<div class="axis"><i style="left:${(v+2)*25}%"></i></div>`;
+const signed=n=>n>0?"+"+n:n<0?"−"+(-n):"0";
+function rank(list,m){
+  return list.map(([n,v,t])=>{
+    const g=K.map((k,j)=>[k,m[k]===null?null:Math.abs(m[k]-v[j])]).filter(y=>y[1]!==null).sort((a,b)=>a[1]-b[1]);
+    const r=g.reduce((s,y)=>s+y[1]*y[1],0)/g.length;
+    return{n,t,r,p:Math.round(100*(1-Math.sqrt(r)/4)),g};
+  }).sort((a,b)=>a.r-b.r).slice(0,3);
+}
+
+const seats=[];
+for(let r=0;r<7;r++){const R=82+r*18,n=Math.round(Math.PI*R/18);for(let s=0;s<n;s++){const f=s/(n-1);seats.push([f,200-Math.cos(f*Math.PI)*R,202-Math.sin(f*Math.PI)*R])}}
+function hemi(on){$("hemi").innerHTML=seats.map(([f,x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${on(f)?"#0b6b72":"#c3dada"}"/>`).join("")}
+
+function ask(){
+  const q=Q[i],o=i%2?[3,2,1,0]:[0,1,2,3];
+  hemi(f=>f<i/Q.length);
+  $("resultat").hidden=true;
+  $("panel").innerHTML=`<p>Question ${i+1} sur ${Q.length}</p><h2 id="q" tabindex="-1" style="font-size:26px;line-height:1.2">${q[1]}</h2>
+  ${o.map(k=>`<button class="opt" data-v="${V[k]}" aria-pressed="${ans[i]===V[k]}">${q[2][k]}</button>`).join("")}
+  <div class="row"><button id="back" ${i?"":"hidden"}>Précédent</button><button id="skip">Sans avis</button></div>`;
+  $("panel").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.v;go(i+1)});
+  $("skip").onclick=()=>{ans[i]=null;go(i+1)};
+  $("back").onclick=()=>go(i-1);
+}
+function reset(){ans=Q.map(()=>null);go(0)}
+function result(){
+  const m=means();
+  if(!enough(m)){
+    hemi(()=>false);$("resultat").hidden=true;
+    $("panel").innerHTML=`<h2 id="q" tabindex="-1">Pas assez de réponses pour te situer</h2><p>Il faut au moins 6 réponses, dont une sur l'économie.</p><div class="row start"><button id="edit">Modifier mes réponses</button></div>`;
+    $("edit").onclick=()=>go(0);return;
+  }
+  const v=lr(m),sc=Math.round(v*50),pos=(v+2)/4,lab=label(sc),a=rank(I,m),b=rank(C,m);
+  hemi(f=>Math.abs(f-Math.min(.96,Math.max(.04,pos)))<.045);
+  $("panel").innerHTML=`<p>Ta position</p><h2 id="q" tabindex="-1">${lab}</h2><p>${signed(sc)} sur une échelle de −100 à +100</p>
+  ${axis(v)}<div class="ends"><span>Gauche</span><span>Centre</span><span>Droite</span></div>
+  <div class="row start"><button id="see" aria-pressed="true">Voir mes deux top 3</button><button id="copy">Copier mon résultat</button><button id="edit">Modifier</button><button id="again">Recommencer</button></div>`;
+  $("see").removeAttribute("aria-pressed");$("see").style.cssText="background:var(--deep);color:#fff;border-color:var(--deep)";
+  $("ideo").innerHTML=a.map((x,j)=>`<li><div class="top"><h3>${j+1}. ${x.n}</h3><span class="pc">${x.p} %</span></div><p class="s">${x.t}</p></li>`).join("");
+  $("themes").innerHTML=K.filter(k=>m[k]!==null).map(k=>`<div class="th"><b>${D[k][0]}</b>${axis(m[k])}<span class="s">${D[k][1]}</span><span class="s">${D[k][2]}</span></div>`).join("");
+  $("cand").innerHTML=b.map((x,j)=>`<li><span class="pc">${x.p} %</span><h3>${j+1}. ${x.n}</h3><p class="s">${x.t}</p>${x.g.length>1?`<p style="margin-top:10px">Le plus proche de toi : ${D[x.g[0][0]][0].toLowerCase().replace("europe","Europe")}.<br>Le plus éloigné : ${D[x.g.at(-1)[0]][0].toLowerCase().replace("europe","Europe")}.</p>`:""}</li>`).join("");
+  $("resultat").hidden=false;
+  $("live").textContent=`Résultat : ${lab}, ${signed(sc)}.`;
+  $("see").onclick=()=>$("resultat").scrollIntoView();
+  $("edit").onclick=()=>go(0);$("again").onclick=reset;
+  const li=z=>z.map((x,j)=>`${j+1}. ${x.n} (${x.p} %)`).join("\n");
+  $("copy").onclick=async()=>{let t="Copié";try{await navigator.clipboard.writeText(`Ma position : ${lab} (${signed(sc)} sur une échelle de −100 à +100)\n\nIdéologies\n${li(a)}\n\nCandidats 2027\n${li(b)}`)}catch{t="Copie impossible ici"}$("copy").textContent=t;$("live").textContent=t};
+}
+function compare(){
+  $("chips").innerHTML=Object.keys(D).map(k=>`<button data-k="${k}" aria-pressed="${k===theme}">${D[k][0]}</button>`).join("");
+  $("lo").textContent=D[theme][1];$("hi").textContent=D[theme][2];
+  const val=m=>theme==="X"?lr(m):m[theme],m=means(),me=i>=Q.length&&enough(m)?val(m):null;
+  $("cmp").innerHTML=(me===null?"":`<div class="c me"><span>Toi</span>${axis(me)}</div>`)+C.map(c=>`<div class="c"><span>${c[0]}<small>${c[2]}</small></span>${axis(val(prof(c[1])))}</div>`).join("");
+  $("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{theme=b.dataset.k;compare();$("chips").querySelector("[aria-pressed=true]").focus()});
+}
+function draw(){i<Q.length?ask():result();compare()}
+function go(n){i=n;draw();$("q").focus({preventScroll:true});if($("panel").getBoundingClientRect().top<0)$("panel").scrollIntoView()}
+function start(d){if(d&&Array.isArray(d.ans)&&d.ans.length===Q.length){ans=d.ans;i=d.i;theme=d.theme||"X"}draw()}
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({i,ans,theme}));
+h?.ready?h.ready(start):start(h?.data);
+}
+</script>
+</body>
+</html>

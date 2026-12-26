@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mon-echiquier-politique.github.io/sitemap.xml
