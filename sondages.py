@@ -1,6 +1,7 @@
 """Relève les sondages du premier tour sur Wikipédia et met à jour sondages.json.
 
-Moyenne du dernier sondage de chaque institut connu, sur 30 jours.
+Moyenne du dernier sondage de chaque institut connu, sur 21 jours
+(30 puis 45 jours s'il y a moins de 4 instituts).
 Au moindre doute, le programme s'arrête en erreur et garde les anciens chiffres.
 """
 import datetime as dt, json, re, sys, unicodedata, urllib.request
@@ -8,7 +9,7 @@ from html.parser import HTMLParser
 
 URL = "https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
 FIN = dt.date(2027, 4, 10)  # veille du premier tour : plus aucune mise à jour
-JOURS = 30
+JOURS = (21, 30, 45)
 INSTITUTS = ["BVA", "Cluster17", "CSA", "Elabe", "Harris", "Ifop", "Ipsos", "Kantar", "Odoxa", "OpinionWay", "Verian", "Viavoice", "YouGov"]
 PROFILS = ["Nathalie Arthaud", "Gabriel Attal", "Delphine Batho", "Nicolas Dupont-Aignan", "Raphaël Glucksmann", "Marine Le Pen", "David Lisnard", "Jean-Luc Mélenchon", "Édouard Philippe", "Bruno Retailleau", "Fabien Roussel", "Dominique de Villepin", "Éric Zemmour"]
 NOMS = {n.split(" ", 1)[1].removeprefix("de "): n for n in PROFILS}
@@ -139,10 +140,13 @@ def lire(html):
 
 
 def calcul(sondages, jour):
-    dernier = {}
-    for (inst, fin), (debut, vals) in sondages.items():
-        if jour - dt.timedelta(JOURS) <= fin <= jour and (inst not in dernier or fin > dernier[inst][0]):
-            dernier[inst] = (fin, debut, vals)
+    for jours in JOURS:
+        dernier = {}
+        for (inst, fin), (debut, vals) in sondages.items():
+            if jour - dt.timedelta(jours) <= fin <= jour and (inst not in dernier or fin > dernier[inst][0]):
+                dernier[inst] = (fin, debut, vals)
+        if len(dernier) >= 4:
+            break
     if len(dernier) < 3:
         sys.exit(f"Trop peu de sondages récents ({len(dernier)}) : chiffres inchangés.")
     moy = {}
@@ -150,10 +154,11 @@ def calcul(sondages, jour):
         v = [d[2][nom] for d in dernier.values() if nom in d[2]]
         if len(v) * 2 > len(dernier):  # testé par plus de la moitié des instituts
             moy[nom] = sum(v) / len(v)
-    cinq = sorted(moy, key=lambda n: -moy[n])[:5]
-    connus = [n for n in cinq if n in NOMS]
-    if len(connus) < 3:
-        sys.exit(f"Noms non reconnus ({cinq}) : chiffres inchangés.")
+    ordre = sorted(moy, key=lambda n: -moy[n])
+    cinq = ordre[:5]
+    connus = [n for n in ordre if n in NOMS][:5]  # toujours 5 candidats classables
+    if len(connus) < 5:
+        sys.exit(f"Noms non reconnus ({ordre}) : chiffres inchangés.")
     return {
         "du": min(d[1] for d in dernier.values()).isoformat(),
         "au": max(d[0] for d in dernier.values()).isoformat(),

@@ -1,13 +1,10 @@
 {
- "du": "2026-11-24",
+ "du": "2026-12-09",
  "au": "2026-12-17",
  "instituts": [
-  "Cluster17",
   "Elabe",
   "Harris",
   "Ifop",
-  "Ipsos",
-  "Odoxa",
   "OpinionWay",
   "YouGov"
  ],
@@ -18,11 +15,11 @@
   ],
   [
    "Jean-Luc Mélenchon",
-   18
+   17
   ],
   [
    "David Lisnard",
-   15
+   16
   ],
   [
    "Raphaël Glucksmann",
@@ -30,7 +27,7 @@
   ],
   [
    "Édouard Philippe",
-   7
+   6
   ]
  ],
  "sans_profil": []
