@@ -2,7 +2,6 @@
  "du": "2026-12-09",
  "au": "2026-12-17",
  "instituts": [
-  "Elabe",
   "Harris",
   "Ifop",
   "OpinionWay",
@@ -11,15 +10,15 @@
  "candidats": [
   [
    "Marine Le Pen",
-   31
+   32
   ],
   [
    "Jean-Luc Mélenchon",
-   17
+   18
   ],
   [
    "David Lisnard",
-   16
+   17
   ],
   [
    "Raphaël Glucksmann",
